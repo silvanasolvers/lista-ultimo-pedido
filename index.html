@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lista último pedido</title>
+    <meta
+      name="description"
+      content="Lista de productos del último pedido con valores finales en COP."
+    />
+    <meta property="og:title" content="Lista último pedido" />
+    <meta
+      property="og:description"
+      content="Productos del último pedido con precios finales en COP."
+    />
+    <meta name="theme-color" content="#081522" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111d;
+        --panel: #0e1c2b;
+        --ink: #f7fbff;
+        --muted: #93a8ba;
+        --line: rgba(255, 255, 255, 0.12);
+        --accent: #d8e7f3;
+        --gold: #d8b46a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 85% 0%, rgba(41, 92, 124, 0.7), transparent 30rem),
+          radial-gradient(circle at 4% 32%, rgba(0, 175, 255, 0.35), transparent 24rem),
+          linear-gradient(180deg, #081522 0%, #050b12 100%);
+        letter-spacing: 0;
+      }
+
+      main {
+        width: min(1120px, calc(100% - 24px));
+        margin: 0 auto;
+        padding: 28px 0 40px;
+      }
+
+      .header {
+        display: grid;
+        gap: 18px;
+        padding: 28px 0 20px;
+        text-align: center;
+      }
+
+      .brand {
+        margin: 0;
+        font-size: clamp(40px, 8vw, 78px);
+        line-height: 0.92;
+        font-weight: 900;
+      }
+
+      .subbrand {
+        margin: 0;
+        color: #c7d7e4;
+        font-size: clamp(14px, 2vw, 22px);
+        font-weight: 700;
+        letter-spacing: 0.28em;
+      }
+
+      .titlebar {
+        justify-self: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: #e8f0f6;
+        color: #081522;
+        font-weight: 900;
+        font-size: clamp(18px, 4vw, 30px);
+      }
+
+      .table-wrap {
+        margin-top: 14px;
+        overflow-x: auto;
+        border: 1px solid rgba(160, 193, 219, 0.28);
+        border-radius: 8px;
+        background: rgba(5, 10, 16, 0.72);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 760px;
+      }
+
+      th,
+      td {
+        padding: 15px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      th {
+        color: #9fc1d9;
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      tbody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.035);
+      }
+
+      .product {
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .final {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .final {
+        font-size: 21px;
+        font-weight: 900;
+      }
+
+      .note {
+        display: grid;
+        gap: 5px;
+        margin-top: 16px;
+        padding: 18px;
+        border-radius: 8px;
+        background: #e8f0f6;
+        color: #0a1724;
+        text-align: center;
+        font-weight: 800;
+      }
+
+      .note span {
+        color: #314e67;
+        font-size: 14px;
+      }
+
+      @media (max-width: 720px) {
+        main {
+          width: min(100% - 16px, 1120px);
+          padding-top: 18px;
+        }
+
+        .header {
+          gap: 12px;
+          padding-top: 18px;
+        }
+
+        .subbrand {
+          letter-spacing: 0.18em;
+        }
+
+        table {
+          min-width: 0;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tr,
+        td {
+          display: block;
+        }
+
+        tbody tr {
+          padding: 14px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        td {
+          border: 0;
+          padding: 3px 0;
+        }
+
+        .product {
+          margin-bottom: 8px;
+          font-size: 17px;
+        }
+
+        .final {
+          display: flex;
+          justify-content: space-between;
+          gap: 14px;
+          text-align: left;
+        }
+
+        .final::before {
+          content: "Precio";
+          color: #9fc1d9;
+          font-size: 15px;
+          font-weight: 800;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="header">
+        <h1 class="brand">LISTA ÚLTIMO PEDIDO</h1>
+        <p class="subbrand">PRODUCTOS Y VALORES FINALES</p>
+        <div class="titlebar">Valores en COP</div>
+      </header>
+
+      <section class="table-wrap" aria-label="Lista de precios">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th class="final">Precio</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+
+      <p class="note">
+        Valores en COP
+        <span>Lista de precios vigente para consulta y envío.</span>
+      </p>
+    </main>
+
+    <script>
+      const products = [
+        ["Tirzepatida (5mg)", 121550],
+        ["Tirzepatida (10mg)", 151938],
+        ["Tirzepatida (15mg)", 236500],
+        ["Tirzepatida (20mg)", 324500],
+        ["Tirzepatida (30mg)", 395038],
+        ["Retatrutide (5mg)", 173250],
+        ["Retatrutide (10mg)", 286000],
+        ["Retatrutide (15mg)", 474045],
+        ["Retatrutide (20mg)", 599500],
+        ["Retatrutide (60mg)", 1275667],
+        ["Ipamorelin (10mg)", 395038],
+        ["TB-500 (5mg)", 273488],
+        ["Glutatión (600mg)", 182325],
+        ["Glutatión (1500mg)", 209000],
+        ["GHK-CU (100mg)", 346500],
+        ["BPC157 (10mg)", 236500],
+        ["BBG70", 324500],
+        ["NAD+ (500mg)", 258500],
+        ["MOTS-C (10mg)", 236500],
+        ["MOTS-C (40mg)", 599500],
+        ["SEMAX (10mg)", 159500],
+        ["BBGK80", 374000],
+        ["Tesamorelin (10mg)", 243100],
+        ["SS-31 (10mg)", 269500],
+        ["Aicar (Resistencia)", 151938],
+        ["BTX100 (10unds)", 330000],
+        ["Glow Blend (BPC-157 + GHK-Cu + TB-500)", 243100],
+        ["Agua Bac. (3ml)", 18150],
+        ["Agua Bac. (10ml)", 36300],
+      ];
+
+      const money = (value) => "$" + Math.round(value).toLocaleString("es-CO");
+      const rows = document.querySelector("#rows");
+
+      function render() {
+        rows.innerHTML = products
+          .map(([name, price]) => {
+            return `<tr>
+              <td class="product">${name}</td>
+              <td class="final">${money(price)}</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      render();
+    </script>
+  </body>
+</html>
